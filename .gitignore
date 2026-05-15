@@ -1,0 +1,21 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# Data — never push these
+data/uploads/
+data/chroma/
+data/bm25_index.pkl
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store

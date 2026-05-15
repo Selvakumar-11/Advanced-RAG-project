@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+
+  resume_rag_api:
+    build: .
+    container_name: resume_rag_api
+    ports:
+      - "8000:8000"   # FastAPI
+      - "8501:8501"   # Streamlit (spawned as subprocess inside this container)
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data          # persist ChromaDB + BM25 index + uploads
+    depends_on:
+      resume_rag_redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  resume_rag_redis:
+    image: redis:7-alpine
+    container_name: resume_rag_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped

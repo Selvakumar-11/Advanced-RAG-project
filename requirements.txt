@@ -1,0 +1,45 @@
+# ── Development requirements ─────────────────────────────────────────────────
+# Versions are intentionally unpinned during development.
+# pip will resolve compatible versions automatically.
+# Once everything works, run: pip freeze > requirements.lock
+# and use that locked file for Docker/production deployment.
+
+# API
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+
+# LLM — LangChain Azure wrapper (supports default_headers for corp proxy)
+langchain-openai
+langchain-core
+
+# Parsing — pure Python, no C compiler needed
+pypdf
+python-docx
+
+# Chunking
+langchain-text-splitters
+
+# Embeddings + Reranker
+FlagEmbedding
+torch
+transformers
+
+# Vector store
+chromadb
+
+# Sparse search
+rank-bm25
+
+# Cache
+redis
+
+# Evaluation
+ragas
+
+# UI
+streamlit
+
+# Env
+python-dotenv
